@@ -1,0 +1,1 @@
+# Treding_bot_v2
