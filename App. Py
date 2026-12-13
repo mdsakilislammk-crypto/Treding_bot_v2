@@ -1,0 +1,44 @@
+from flask import Flask, render_template_string
+import requests
+
+app = Flask(__name__)
+
+HTML = """
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Analysis Bot</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #eee; text-align: center; padding: 20px; }
+    button { width: 90%; padding: 18px; margin: 10px 0; font-size: 20px; border: none; border-radius: 12px; background: linear-gradient(90deg, #6a11cb, #2575fc); color: white; }
+    #result { margin-top: 25px; font-size: 18px; white-space: pre-wrap; text-align: left; background: #222; padding: 15px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Market Analysis</h2>
+  <button onclick="analyze('Bitcoin')">Bitcoin</button>
+  <button onclick="analyze('Ethereum')">Ethereum</button>
+  <button onclick="analyze('Gold')">Gold</button>
+  <div id="result">বাটনে চাপ দাও।</div>
+  <script>
+    async function analyze(market) {
+      document.getElementById('result').innerText = 'বিশ্লেষণ হচ্ছে...';
+      const res = await fetch('/analyze/' + market);
+      const data = await res.json();
+      document.getElementById('result').innerText = data.text;
+    }
+  </script>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(HTML)
+
+@app.route("/analyze/<market>")
+def analyze(market):
+    # এখানে পরে দাম আনা ও AI বিশ্লেষণ যোগ হবে
+    return {"text": f"{market}-এর বিশ্লেষণ এখনও প্রস্তুত হয়নি। ম্যানুয়াল মোড চালু হলে এখানে ফলাফল দেখাবে।"}
